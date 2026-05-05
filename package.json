@@ -1,0 +1,39 @@
+{
+    "name": "introductory-assignment",
+    "version": "1.0.0",
+    "description": "Вступительное задание ШРИ 2026",
+    "private": true,
+    "scripts": {
+        "postinstall": "npx husky",
+        "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
+        "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
+        "lint": "npm run lint --workspaces",
+        "lint:ci": "npm run lint:ci --workspaces",
+        "lint:fix": "npm run lint:fix --workspaces",
+        "test": "npm run test --workspaces --if-present",
+        "test:ci": "npm run test:ci --workspaces --if-present",
+        "typecheck": "npm run typecheck --workspaces",
+        "typecheck:ci": "npm run typecheck:ci --workspaces",
+        "build": "npm run build --workspaces --if-present",
+        "start": "run-p start:backend start:frontend",
+        "start:backend": "cd backend && npm run dev",
+        "start:frontend": "cd frontend && npm run start"
+    },
+    "workspaces": [
+        "common",
+        "backend",
+        "frontend"
+    ],
+    "devDependencies": {
+        "@babel/core": "^7.29.0",
+        "@babel/preset-env": "^7.29.0",
+        "@babel/preset-react": "^7.28.5",
+        "@commitlint/cli": "^20.4.2",
+        "@commitlint/config-conventional": "^20.4.2",
+        "babel-loader": "^10.1.0",
+        "husky": "^9.1.7",
+        "lint-staged": "^16.2.7",
+        "npm-run-all": "^4.1.5",
+        "prettier": "^3.8.1"
+    }
+}

@@ -1,0 +1,41 @@
+{
+    "name": "@introductory-assignment/common",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "main": "./src/index.ts",
+    "exports": {
+        ".": "./src/index.ts"
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "lint:ci": "eslint . --format json --output-file eslint-report.json || true",
+        "lint:fix": "eslint . --fix",
+        "test": "jest",
+        "test:ci": "jest --ci --coverage --coverageReporters=json --json --outputFile=test-report.json",
+        "typecheck": "tsc --noEmit",
+        "typecheck:ci": "tsc --noEmit --pretty false > typecheck-report.txt 2>&1 || true"
+    },
+    "lint-staged": {
+        "**/*.{ts,tsx,js,jsx}": [
+            "eslint --fix",
+            "prettier --write"
+        ],
+        "*.{json,css,md}": [
+            "prettier --write"
+        ],
+        "**/*.{json,css,md}": [
+            "prettier --write"
+        ]
+    },
+    "devDependencies": {
+        "@types/jest": "^29.5.14",
+        "@types/node": "^22.10.5",
+        "@typescript-eslint/eslint-plugin": "^8.19.1",
+        "@typescript-eslint/parser": "^8.19.1",
+        "eslint": "^9.18.0",
+        "jest": "^29.7.0",
+        "ts-jest": "^29.2.5",
+        "typescript": "^5.7.3"
+    }
+}

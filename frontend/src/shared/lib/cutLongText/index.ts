@@ -1,0 +1,1 @@
+export { cutLongText } from './cutLongText';
