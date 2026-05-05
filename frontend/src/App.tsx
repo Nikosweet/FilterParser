@@ -30,8 +30,6 @@ export function App(): JSX.Element {
         return `${WS_URL}?filter=${encodeURIComponent(trimmed)}`;
     }, [appliedFilter]);
 
-    // TODO: Реализовать обработку новых событий от WebSocket
-    // Используйте mergeEvents, VISIBLE_EVENTS,
     const handleMessage = useCallback((newEvents: LogEvent[]): void => {
         setAllEvents((prev) => {
             const merged = mergeEvents(newEvents, prev);

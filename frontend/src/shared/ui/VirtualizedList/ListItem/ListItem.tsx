@@ -33,14 +33,6 @@ const ListItemComponent = ({
         return new Date(timestamp).toLocaleString('ru-RU');
     };
 
-    // TODO: Реализовать функцию renderChain
-    // Функция должна строить цепочку родительских элементов DOM для события
-    // Пример: если кнопка находится внутри формы, которая внутри div, то результат: "button > form > div"
-    // Ограничения:
-    // - Максимум 30 элементов в цепочке
-    // - Максимум 100 символов в итоговой строке (константа MAX_PARENT_CHAIN_LENGTH)
-    // - Если цепочка длиннее 100 символов, обрезать её
-    // - Защита от циклических ссылок (если родитель уже встречался, остановить обход)
     const renderChain = (item: LogEvent): string => {
         const chain: string[] = [item.nodeName];
         const visited = new Set<LogEvent['parent']>();
@@ -75,7 +67,6 @@ const ListItemComponent = ({
                     role="button"
                     tabIndex={0}
                     onKeyDown={(event) => {
-                        // TODO: Отрабатывать на Enter и пробел
                         if (event.key === 'Enter' || event.key === ' ') {
                             event.preventDefault();
                             onToggleExpand(item.id);
@@ -94,8 +85,7 @@ const ListItemComponent = ({
                     </div>
                 </div>
             </div>
-            {/* TODO: Добавить отображение raw JSON при раскрытии элемента
-            Используйте стили из VirtualizedList.module.css */}
+
             {isExpanded && (
                 <div className={`${styles.rawData} ${isExpanded ? styles.rawDataExpanded : ''}`}>
                     <pre className={styles.rawDataContent}>{JSON.stringify(item, null, 2)}</pre>
